@@ -1,7 +1,0 @@
-# invert colors (simple dark)
-# set recolor true
-# set recolor-lightcolor "#ffffff"
-# set recolor-darkcolor "#1e1e1e"
-
-set recolor-keephue false
-

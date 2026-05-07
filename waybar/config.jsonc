@@ -1,0 +1,141 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "spacing": 0,
+    "margin-top": 0,
+    "modules-left": [
+        "hyprland/workspaces",
+        "custom/clocktools",
+        "hyprland/window"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "tray",
+        "network",
+        "network#speed",
+        "cpu",
+        "memory",
+        "temperature",
+        "pulseaudio",
+        "backlight",
+        "battery"
+    ],
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "format": "{name}",
+        "on-click": "activate",
+        "tooltip": false
+    },
+    "custom/clocktools": {
+        "exec": "~/.config/waybar/scripts/clock_tools.sh update",
+        "return-type": "json",
+        "interval": 5,
+        "format": "{}",
+        "on-click": "~/.config/waybar/scripts/clock_tools.sh left_click",
+        "on-click-right": "~/.config/waybar/scripts/clock_tools.sh right_click",
+        "tooltip": false
+    },
+    "hyprland/window": {
+        "format": "{}",
+        "max-length": 60,
+        "tooltip": false
+    },
+    "mpris": {
+        "format": "{player_icon} {title}",
+        "format-paused": "{player_icon} {title}",
+        "max-length": 30,
+        "player-icons": {
+            "spotify": "",
+            "default": "🎵"
+        },
+        "tooltip": false
+    },
+    "network": {
+        "interval": 10,
+        "format-wifi": "  {signalStrength}%",
+        "format-disconnected": "⚠ Offline",
+        "tooltip": false
+    },
+    "network#speed": {
+        "interval": 10,
+        "format": "⇣ {bandwidthDownBytes} ⇡ {bandwidthUpBytes}",
+        "tooltip": false
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "",
+        "format-icons": {
+            "default": [
+                "",
+                "",
+                ""
+            ]
+        },
+        "on-click": "pavucontrol",
+        "tooltip": false
+    },
+    "cpu": {
+        "interval": 10,
+        "format": " {usage}%",
+        "tooltip": false
+    },
+    "memory": {
+        "interval": 10,
+        "format": " {}% 󰓡 {swapPercentage}%",
+        "tooltip": false
+    },
+    "temperature": {
+        "interval": 10,
+        "hwmon-path": "/sys/class/hwmon/hwmon4/temp1_input",
+        "critical-threshold": 80,
+        "format": " {temperatureC}°C",
+        "tooltip": false
+    },
+    "backlight": {
+        "format": "{icon} {percent}%",
+        "format-icons": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+        ],
+        "on-scroll-up": "brightnessctl set +1% >/dev/null 2>&1",
+        "on-scroll-down": "brightnessctl set 1%- >/dev/null 2>&1",
+        "tooltip": false
+    },
+    "battery": {
+        "interval": 10,
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": " {capacity}%",
+        "format-icons": [
+            "",
+            "",
+            "",
+            "",
+            ""
+        ],
+        "tooltip": false
+    },
+    "clock": {
+        "interval": 1,
+        "format": "  {:%H:%M:%S}",
+        "format-alt": "{:%A, %d %B %Y}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+    "tray": {
+        "spacing": 8
+    }
+}

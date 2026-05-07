@@ -1,0 +1,77 @@
+* {
+    font-family: JetBrainsMono Nerd Font, sans-serif;
+    font-size: 13px;
+}
+
+/* ===================== */
+/* Notification Popup */
+/* ===================== */
+
+.notification {
+    background: rgba(0, 0, 0, 0.75);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 12px;
+    margin: 8px;
+    color: #ffffff;
+}
+
+/* Title */
+.notification .summary {
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* Body text */
+.notification .body {
+    color: #cccccc;
+}
+
+/* Critical */
+.notification.critical {
+    border: 1px solid rgba(255, 0, 0, 0.6);
+}
+
+/* ===================== */
+/* Control Center Panel */
+/* ===================== */
+
+.control-center {
+    background: rgba(0, 0, 0, 0.85);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 16px;
+}
+
+/* Control center title area */
+.control-center .title {
+    font-weight: bold;
+    font-size: 14px;
+    color: #ffffff;
+}
+
+/* Individual notifications inside panel */
+.control-center .notification-row {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    margin: 6px 0;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Hover effect */
+.control-center .notification-row:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Do Not Disturb button */
+.widget-dnd {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.widget-dnd:hover {
+    background: rgba(255, 255, 255, 0.08);
+}

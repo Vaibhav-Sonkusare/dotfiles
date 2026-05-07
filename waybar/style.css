@@ -1,0 +1,220 @@
+* {
+    font-family: JetBrainsMono Nerd Font, sans-serif;
+    font-size: 13px;
+    font-weight: 500; /* Slightly bolder for readability */
+}
+
+/* ===================== */
+/* BAR BASE */
+/* ===================== */
+window#waybar {
+    background: rgba(10, 10, 12, 0.85); /* Darker, sleeker bar */
+    color: #e0e0e0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ===================== */
+/* LEFT GROUP (Workspaces & Window) */
+/* ===================== */
+#workspaces {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    margin: 2px 3px 2px 8px;
+    padding: 2px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#workspaces button {
+    background: transparent;
+    color: #777777;
+    padding: 2px 10px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+#workspaces button.focused {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+#workspaces button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e0e0e0;
+}
+
+#window {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    margin: 2px 6px;
+    padding: 2px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: #a0a0a0;
+}
+
+/* ===================== */
+/* CENTER (Clock) */
+/* ===================== */
+#clock {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    margin: 2px 8px;
+    padding: 2px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+#clock:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* ===================== */
+/* RIGHT GROUPS (Modules) */
+/* ===================== */
+
+/* Standalone Pills */
+#mpris,
+#tray {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+    margin: 2px 6px;
+    padding: 2px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #cccccc;
+}
+
+#mpris:hover { background: rgba(255, 255, 255, 0.08); }
+
+/* Fused Pill Base Style */
+#network, #network.speed,
+#cpu, #memory, #temperature,
+#pulseaudio, #backlight,
+#battery {
+    background: rgba(255, 255, 255, 0.04);
+    padding: 2px 10px;
+    margin: 2px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #cccccc;
+    transition: background 0.2s ease;
+}
+
+/* Inner borders for fused items */
+#network.speed,
+#memory, #temperature,
+#backlight {
+    border-left: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* Hover effects for interactive modules */
+#network:hover, #network.speed:hover,
+#cpu:hover, #memory:hover, #temperature:hover,
+#pulseaudio:hover, #backlight:hover,
+#battery:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+/* ===================== */
+/* GROUP 1: Network */
+/* ===================== */
+#network {
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+    margin-left: 6px;
+}
+#network.speed {
+    border-left: 1px solid rgba(255, 255, 255, 0.03); /* Override inner border */
+    border-top-left-radius: 0px;  /* Override the left rounding from #network */
+    border-bottom-left-radius: 0px;
+    margin-left: 0px;             /* Override the margin-left from #network */
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+/* ===================== */
+/* GROUP 2: System */
+/* ===================== */
+#cpu {
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+    margin-left: 6px;
+}
+#temperature {
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+/* ===================== */
+/* GROUP 3: Hardware */
+/* ===================== */
+#pulseaudio {
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+    margin-left: 6px;
+}
+#backlight {
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+/* ===================== */
+/* GROUP 4: Power */
+/* ===================== */
+#battery {
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    margin-left: 6px;
+    margin-right: 8px;
+}
+
+/* ===================== */
+/* CRITICAL STATES */
+/* ===================== */
+#battery.critical:not(.charging) {
+    background: rgba(255, 60, 60, 0.8);
+    color: #ffffff;
+    border-color: rgba(255, 60, 60, 1);
+}
+
+#battery.charging {
+    color: #00ff99;
+}
+
+#temperature.critical {
+    color: #ff5555;
+    background: rgba(255, 0, 0, 0.1);
+}
+
+/* Custom clocktools module */
+#custom-clocktools {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    margin: 2px 6px;
+    padding: 2px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #cccccc;
+}
+
+#custom-clocktools.running {
+    color: #00ff99;
+    border: 1px solid rgba(0, 255, 153, 0.3);
+}
+
+#custom-clocktools.critical {
+    animation-name: blinker;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(2);
+    animation-iteration-count: infinite;
+}
+
+@keyframes blinker {
+    0% { background-color: rgba(255, 85, 85, 0.2); color: #ff5555; }
+    100% { background-color: transparent; color: #cccccc; }
+}
